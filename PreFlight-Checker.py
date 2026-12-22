@@ -5,6 +5,15 @@ def ask(question):
             return answer
         print('Please type Y or N')
 
+def ask_number(question):
+    while True:
+        answer = input(question)
+        try:
+            return float(answer)
+        except ValueError:
+            print('please type a number e.g 1, 12, 20')
+
+
 def preflight():
     if ask('Are you trained on this platform? Y/N ') == 'N':
         print('NOGO: you must be trained on the platform before you fly.')
@@ -20,6 +29,10 @@ def preflight():
     
     if ask('Is your current location suitable for both takeoff and landing? Y/N ') == 'N':
         print('NOGO: The location must be suitable.')
+        return
+    
+    if ask_number('What is the current wind speed in MPH? ') > 20:
+        print('NOGO: Wind too strong for flying currently')
         return
     
     print('Pre-flight checks passed. GO')
